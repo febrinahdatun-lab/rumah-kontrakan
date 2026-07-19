@@ -1,7 +1,7 @@
 const CONFIG = {
   // Google Apps Script Web App URL (leave empty to use the fallback static mapping below)
   // Example: "https://script.google.com/macros/s/.../exec"
-  appsScriptUrl: "",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbwzsnqnzn5Nr-tUWTg30WLheVUVKrkLidEO8H7K3TmY0X8iLTDA6vyQ6Yiv-janRsytTg/exec",
 
   // Fallback static mapping of Google Drive File IDs (retrieved automatically from folder)
   // To update this automatically, please deploy google-apps-script.gs and paste the Web App URL above.
