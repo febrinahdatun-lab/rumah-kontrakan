@@ -19,7 +19,13 @@ document.addEventListener("DOMContentLoaded", () => {
     coffee: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 8 0v1a4 4 0 0 1-8 0v-1Z"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8Z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>',
     sun: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>',
     zap: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>',
-    'map-pin': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>'
+    'map-pin': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+    'dollar-sign': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>',
+    'layout': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>',
+    'navigation': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>',
+    'user': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
+    'briefcase': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>',
+    'banknote': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>'
   };
 
   // State Management
@@ -34,35 +40,25 @@ document.addEventListener("DOMContentLoaded", () => {
     return `https://drive.google.com/thumbnail?id=${id}&sz=w${width}`;
   }
 
-  // Helper to classify a photo name into one of the 8 category tags
+  // Helper to classify a photo name into one of the 4 category tags
   function classifyPhotoTag(filename) {
     const name = filename.toLowerCase();
-    if (name.includes("cover")) return "halaman-depan";
-    if (name.includes("halaman")) return "halaman-depan";
-    if (name.includes("garasi mobil") || name.includes("garasi_mobil")) return "garasi-mobil";
-    if (name.includes("garasi warung") || name.includes("garasi_warung") || name.includes("warung")) return "garasi-warung";
-    if (name.includes("ruang tamu") || name.includes("ruang_tamu") || name.includes("tamu")) return "ruang-tamu";
-    if (name.includes("dapur") || name.includes("taman") || name.includes("kolam")) return "dapur-taman-kolam";
-    if (name.includes("mushollah") || name.includes("mushola")) return "ruang-mushollah";
-    if (name.includes("kamar 1") || name.includes("kamar mandi") || name.includes("kamar_mandi")) return "kamar-1-mandi";
-    if (name.includes("kamar 2")) return "kamar-2";
+    if (name.includes("depan rumah")) return "depan-rumah";
+    if (name.includes("ruang depan")) return "ruang-depan";
+    if (name.includes("ruang dalam")) return "ruang-dalam";
+    if (name.includes("kamar mandi")) return "kamar-mandi";
     
     // Fallbacks
-    if (name.includes("garasi")) return "garasi-mobil";
-    return "halaman-depan";
+    return "ruang-dalam";
   }
 
   // Get human-readable Indonesian label for each category tag
   function getCategoryLabel(tag) {
     const labels = {
-      "halaman-depan": "Halaman Depan",
-      "garasi-mobil": "Garasi Mobil",
-      "garasi-warung": "Garasi Warung",
-      "ruang-tamu": "Ruang Tamu",
-      "dapur-taman-kolam": "Dapur & Kolam",
-      "ruang-mushollah": "Ruang Mushollah",
-      "kamar-1-mandi": "Kamar 1 & Mandi",
-      "kamar-2": "Kamar 2"
+      "depan-rumah": "Depan Rumah",
+      "ruang-depan": "Ruang Depan",
+      "ruang-dalam": "Ruang Dalam",
+      "kamar-mandi": "Kamar Mandi"
     };
     return labels[tag] || "Lainnya";
   }
@@ -287,8 +283,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const slideshow = document.getElementById("splash-slideshow");
     if (!slideshow) return;
 
-    // Pick 4-5 dynamic photos to showcase
-    const splashPhotoTags = ["halaman-depan", "garasi-mobil", "ruang-tamu", "dapur-taman-kolam"];
+    // Pick 4 dynamic photos to showcase
+    const splashPhotoTags = ["depan-rumah", "ruang-depan", "ruang-dalam", "kamar-mandi"];
     const splashPhotos = [];
     
     // Select one photo for each category tag for variation

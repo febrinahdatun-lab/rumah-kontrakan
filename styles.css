@@ -5,23 +5,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Roboto+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 
 :root {
-  /* Cohesive Luxury Dark Palette */
-  --bg-primary: #070A13;      /* Deep Midnight Space Slate */
-  --bg-secondary: #0D111C;    /* Dark Accent Slate */
-  --bg-card: rgba(15, 23, 42, 0.65); /* Translucent Glass Card */
+  /* Cohesive Clean Light Palette */
+  --bg-primary: #FDFDFB;      /* Warm Off-White */
+  --bg-secondary: #F3F4F1;    /* Soft Neutral Gray */
+  --bg-card: rgba(255, 255, 255, 0.85); /* Glass White Card */
   
-  --border-color: rgba(255, 255, 255, 0.06);   /* Elegant Glass Edge */
-  --border-focus: rgba(255, 255, 255, 0.15);
+  --border-color: rgba(0, 0, 0, 0.08);   /* Elegant Light Edge */
+  --border-focus: rgba(0, 0, 0, 0.2);
   
-  /* Primary & Accent Gradients */
-  --primary-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);  /* Vibrant Indigo to Purple */
-  --accent-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);   /* Emerald Green */
-  --emerald: #10B981;
+  /* Primary & Accent Gradients (Sage & Earthy) */
+  --primary-gradient: linear-gradient(135deg, #607D67 0%, #3B4D3F 100%);  
+  --accent-gradient: linear-gradient(135deg, #E29578 0%, #FFDDD2 100%);   
+  --emerald: #52796F;
   
   /* Drop Shadows & Glows */
-  --card-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
-  --hover-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.25), 0 0 0 1px rgba(99, 102, 241, 0.15);
-  --glow-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.4);
+  --card-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
+  --hover-shadow: 0 20px 40px -15px rgba(96, 125, 103, 0.25), 0 0 0 1px rgba(96, 125, 103, 0.15);
+  --glow-shadow: 0 10px 30px -10px rgba(96, 125, 103, 0.2);
   
   /* Typography */
   --font-title: 'Outfit', sans-serif;
@@ -29,9 +29,9 @@
   --font-mono: 'Roboto Mono', monospace;
   
   /* Text Colors */
-  --text-primary: #F8FAFC;     /* Chalk White for high contrast */
-  --text-secondary: #94A3B8;   /* Muted Silver Slate */
-  --text-muted: #64748B;       /* Darker Slate Text */
+  --text-primary: #2F3E46;     /* Dark Charcoal/Green for text */
+  --text-secondary: #52796F;   /* Muted Sage */
+  --text-muted: #84A59D;       /* Lighter Muted text */
   
   /* Borders Radius */
   --radius-sm: 8px;
@@ -105,7 +105,7 @@ body {
   left: 10%;
   width: 80%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25), transparent);
+  background: linear-gradient(90deg, transparent, rgba(96, 125, 103, 0.15), rgba(96, 125, 103, 0.15), transparent);
   z-index: 2;
 }
 
@@ -117,12 +117,12 @@ body {
 }
 
 /* Distinct Shape Background Hues for boundaries */
-#spesifikasi { background-color: #070A13; }
-#galeri { background-color: #0B0E19; }
-#video-tour { background-color: #070A13; }
-#fasilitas { background-color: #0A0D17; }
-#lokasi { background-color: #070A13; }
-#informasi-sewa { background-color: #0B0E19; }
+#spesifikasi { background-color: var(--bg-primary); }
+#galeri { background-color: var(--bg-secondary); }
+#video-tour { background-color: var(--bg-primary); }
+#fasilitas { background-color: var(--bg-secondary); }
+#lokasi { background-color: var(--bg-primary); }
+#informasi-sewa { background-color: var(--bg-secondary); }
 
 /* Background Ambient Glow Shapes with specific offsets */
 .section-glow-bg {
@@ -139,7 +139,7 @@ body {
   left: 10%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, #6366F1 0%, transparent 70%);
+  background: radial-gradient(circle, #607D67 0%, transparent 70%);
 }
 
 .glow-gallery {
@@ -147,7 +147,7 @@ body {
   right: 10%;
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+  background: radial-gradient(circle, #E29578 0%, transparent 70%);
 }
 
 .glow-video {
@@ -155,7 +155,7 @@ body {
   left: 5%;
   width: 650px;
   height: 650px;
-  background: radial-gradient(circle, #4F46E5 0%, transparent 70%);
+  background: radial-gradient(circle, #84A59D 0%, transparent 70%);
 }
 
 .glow-facilities {
@@ -163,7 +163,7 @@ body {
   right: 5%;
   width: 700px;
   height: 700px;
-  background: radial-gradient(circle, #10B981 0%, transparent 70%);
+  background: radial-gradient(circle, #D4A373 0%, transparent 70%);
 }
 
 .glow-location {
@@ -171,7 +171,7 @@ body {
   left: 5%;
   width: 650px;
   height: 650px;
-  background: radial-gradient(circle, #06B6D4 0%, transparent 70%);
+  background: radial-gradient(circle, #52796F 0%, transparent 70%);
 }
 
 .glow-contact {
@@ -180,7 +180,7 @@ body {
   transform: translate(-50%, -50%);
   width: 750px;
   height: 750px;
-  background: radial-gradient(circle, #8B5CF6 0%, transparent 70%);
+  background: radial-gradient(circle, #E29578 0%, transparent 70%);
 }
 
 /* Premium Card Panels */
@@ -196,8 +196,8 @@ body {
 }
 
 .premium-panel:hover {
-  border-color: rgba(99, 102, 241, 0.2);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.4);
+  border-color: rgba(96, 125, 103, 0.3);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
 }
 
 /* ==========================================================================
@@ -234,12 +234,12 @@ body {
 
 /* Solid Scrolled State */
 .nav-bar.nav-solid {
-  background: rgba(7, 10, 19, 0.85);
+  background: rgba(253, 253, 251, 0.9);
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-bottom: 1px solid var(--border-color);
   padding: 16px 40px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 .nav-bar.nav-solid .nav-link a {
@@ -247,7 +247,7 @@ body {
 }
 
 .nav-bar.nav-solid .nav-link a:hover {
-  color: #FFFFFF;
+  color: var(--text-primary);
 }
 
 .logo-container {
@@ -1054,11 +1054,11 @@ body {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: #8B5CF6;
-  background: rgba(139, 92, 246, 0.08);
-  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: var(--emerald);
+  background: rgba(82, 121, 111, 0.1);
+  border: 1px solid rgba(82, 121, 111, 0.2);
   padding: 4px 12px;
-  border-radius: 100px;
+  border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
